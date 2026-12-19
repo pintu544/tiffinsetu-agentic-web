@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "links": {},
+  "note": "Peer network bindings are empty by default. Visitors can load peer networks via the UI with explicit consent."
+}

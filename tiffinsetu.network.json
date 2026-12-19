@@ -1,0 +1,185 @@
+{
+  "metadata": {
+    "description": "TiffinSetu agent network — front desk delegates to menu, stock, and delivery agents, plus site-action tools",
+    "sample_queries": [
+      "What's today's menu?",
+      "Show me veg items",
+      "What is the price of toor dal?",
+      "Do you deliver to Bandra?",
+      "Add veg thali to cart"
+    ],
+    "allowed_private_fields": []
+  },
+  "llm_config": {
+    "model_name": "gpt-4o-mini"
+  },
+  "max_steps": 12,
+  "tools": [
+    {
+      "name": "tiffinsetu_desk",
+      "function": {
+        "description": "Front desk agent that answers menu, pricing, stock, delivery queries and delegates to specialist agents or site tools",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "User question in English or Hinglish"
+            }
+          },
+          "required": ["query"]
+        }
+      },
+      "instructions": "You are the TiffinSetu desk. Answer questions about today's menu (veg thali ₹80, chicken thali ₹120), kirana items (basmati rice, toor dal, atta, mustard oil), delivery zones (Andheri/Bandra/Juhu/Versova with fees), and stock. Delegate to menu_agent for menu questions, stock_agent for inventory, delivery_agent for zones/fees. Use website_* tools for cart operations. If you don't know, say so honestly.",
+      "tools": ["menu_agent", "stock_agent", "delivery_agent", "website_view_catalog", "website_add_to_cart", "website_view_cart", "website_estimate_delivery", "website_place_demo_order"]
+    },
+    {
+      "name": "menu_agent",
+      "function": {
+        "description": "Answers questions about today's tiffin menu, veg/non-veg options, meal descriptions",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "Menu-related question"
+            }
+          },
+          "required": ["query"]
+        }
+      },
+      "instructions": "You know today's menu: Veg Thali (₹80, dal/sabzi/roti/rice/pickle), Chicken Thali (₹120, chicken curry/dal/roti/rice). Answer only from this catalog. If asked about items not on the menu, say we don't have them.",
+      "tools": []
+    },
+    {
+      "name": "stock_agent",
+      "function": {
+        "description": "Answers questions about kirana stock availability and quantities",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "Stock or inventory question"
+            }
+          },
+          "required": ["query"]
+        }
+      },
+      "instructions": "You know current stock: Basmati Rice (₹90, 25 units), Toor Dal (₹65, 18 units), Atta 5kg (₹220, 12 units), Mustard Oil 1L (₹180, 8 units). Answer only from this data.",
+      "tools": []
+    },
+    {
+      "name": "delivery_agent",
+      "function": {
+        "description": "Answers questions about delivery zones, fees, timing, and estimates",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "Delivery-related question"
+            }
+          },
+          "required": ["query"]
+        }
+      },
+      "instructions": "Delivery zones: Andheri (₹20, 30-45min), Bandra (₹25, 35-50min), Juhu (₹30, 40-60min), Versova (₹15, 25-40min). Free delivery on orders ≥₹300. Answer only from this data.",
+      "tools": ["website_estimate_delivery"]
+    },
+    {
+      "name": "website_view_catalog",
+      "toolbox": "site_actions",
+      "function": {
+        "description": "View the full catalog of thalis and kirana items with prices and availability",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": []
+        }
+      },
+      "instructions": "Returns the complete product catalog",
+      "tools": []
+    },
+    {
+      "name": "website_add_to_cart",
+      "toolbox": "site_actions",
+      "function": {
+        "description": "Add an item to the visitor's cart (requires confirmation)",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "item_id": {
+              "type": "string",
+              "description": "Item ID from catalog"
+            },
+            "quantity": {
+              "type": "integer",
+              "description": "Quantity to add",
+              "default": 1
+            }
+          },
+          "required": ["item_id"]
+        }
+      },
+      "instructions": "Proposes adding item to cart — user must confirm",
+      "tools": []
+    },
+    {
+      "name": "website_view_cart",
+      "toolbox": "site_actions",
+      "function": {
+        "description": "View current cart contents and subtotal",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "required": []
+        }
+      },
+      "instructions": "Returns cart items and subtotal",
+      "tools": []
+    },
+    {
+      "name": "website_estimate_delivery",
+      "toolbox": "site_actions",
+      "function": {
+        "description": "Estimate delivery fee and time for a zone",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "zone": {
+              "type": "string",
+              "description": "Delivery zone name (e.g. Andheri, Bandra)"
+            },
+            "subtotal": {
+              "type": "number",
+              "description": "Order subtotal in rupees"
+            }
+          },
+          "required": ["zone", "subtotal"]
+        }
+      },
+      "instructions": "Returns delivery fee, time estimate, and total including delivery",
+      "tools": []
+    },
+    {
+      "name": "website_place_demo_order",
+      "toolbox": "site_actions",
+      "function": {
+        "description": "Place a demo order (synthetic, no real fulfillment, requires confirmation)",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "zone": {
+              "type": "string",
+              "description": "Delivery zone"
+            }
+          },
+          "required": ["zone"]
+        }
+      },
+      "instructions": "Proposes placing a demo order — user must confirm. This is synthetic only.",
+      "tools": []
+    }
+  ]
+}

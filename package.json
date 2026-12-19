@@ -1,0 +1,1 @@
+{"description":"TiffinSetu — a synthetic demo tiffin and kirana shop published as an open agentic website (MVP Profile 0.3).","license":"MIT","name":"tiffinsetu-agentic-web","private":true,"scripts":{"serve":"python3 -m http.server 8123","test":"node --test tests/runtime.test.mjs"},"type":"module","version":"1.0.0"}

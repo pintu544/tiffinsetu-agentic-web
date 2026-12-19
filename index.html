@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TiffinSetu — Open Agentic Tiffin Shop</title>
+  <meta name="description" content="A synthetic demo tiffin and kirana shop that any agent can call. MVP Profile 0.3 conformant.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <h1>TiffinSetu</h1>
+        <span class="demo-pill">Synthetic Demo</span>
+        <div class="artifact-links">
+          <span style="font-weight: 600; margin-right: 0.5rem;">For agents:</span>
+          <a href="./agent-manifest.json" target="_blank">manifest</a>
+          <a href="./tiffinsetu.network.json" target="_blank">network</a>
+          <a href="./actions.json" target="_blank">actions</a>
+          <a href="./links.json" target="_blank">links</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="hero">
+      <h2>A tiffin shop any agent can call</h2>
+      <div class="sample-queries">
+        <button>What's on the menu today?</button>
+        <button>Aaj lunch me kya hai?</button>
+        <button>Veg options dikhao</button>
+        <button>Andheri delivery kitna time?</button>
+      </div>
+    </section>
+
+    <div class="main-layout">
+      <!-- Left column: Catalog & Cart -->
+      <div>
+        <div class="card">
+          <h3>Today's Menu & Kirana</h3>
+          <div id="catalog-grid" class="catalog-grid"></div>
+        </div>
+
+        <div class="card" style="margin-top: 1.5rem;">
+          <h3>🛒 Your Cart</h3>
+          <div id="cart-items"></div>
+          <div id="cart-summary"></div>
+        </div>
+      </div>
+
+      <!-- Right column: Agent Desk, Trace, Peer, Conformance -->
+      <div>
+        <div class="card">
+          <h3>💬 Agent Desk</h3>
+          
+          <div class="byok-panel">
+            <strong>BYOK Settings</strong>
+            <label for="byok-base-url">Router Base URL</label>
+            <input type="text" id="byok-base-url" placeholder="https://api.openai.com">
+            
+            <label for="byok-model">Model Name</label>
+            <input type="text" id="byok-model" placeholder="gpt-4o-mini">
+            
+            <label for="byok-api-key">API Key (stored locally only)</label>
+            <input type="password" id="byok-api-key" placeholder="sk-...">
+            
+            <div class="byok-actions">
+              <button id="byok-save" class="secondary">Save</button>
+              <button id="byok-delete" class="danger">Delete</button>
+            </div>
+          </div>
+
+          <div id="chat-messages" class="chat-messages"></div>
+          <div class="chat-input-group">
+            <input type="text" id="chat-input" placeholder="Ask about menu, prices, delivery..." aria-label="Chat input">
+            <button id="chat-send">Send</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 1.5rem;">
+          <h3>🔍 Execution Trace</h3>
+          <div id="trace-entries" class="trace-entries">
+            <div class="trace-empty">No trace entries yet</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 1.5rem;">
+          <h3>🔗 Peer Network Loader</h3>
+          <div class="peer-input-group">
+            <input type="text" id="peer-url" placeholder="https://example.com/agent-manifest.json" aria-label="Peer manifest URL">
+            <button id="peer-load">Load</button>
+          </div>
+          <div id="peer-status" class="hidden"></div>
+        </div>
+
+        <div class="card" style="margin-top: 1.5rem;">
+          <h3>✅ Conformance Checks (MVP Profile 0.3)</h3>
+          <button id="conformance-run" style="width: 100%; margin-bottom: 1rem;">Run Checks</button>
+          <div class="conformance-checks">
+            <div id="conformance-manifest" class="conformance-item pending">○ agent-manifest.json exists and valid</div>
+            <div id="conformance-network" class="conformance-item pending">○ Network validates</div>
+            <div id="conformance-actions" class="conformance-item pending">○ actions.json exists</div>
+            <div id="conformance-links" class="conformance-item pending">○ links.json exists</div>
+            <div id="conformance-cors" class="conformance-item pending">○ CORS headers configured</div>
+            <div id="conformance-byok" class="conformance-item pending">○ BYOK key never in peer request</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="honest-scope">
+        <strong>Honest Scope:</strong> This is a synthetic demo with invented catalog data (shop, menu, prices, stock).
+        No real orders, payments, delivery, or shop integration.
+        Demo mode is rule-based grounding over the published catalog — not an LLM.
+        BYOK calls go from your browser to your chosen router only; your key is never sent to peers, never logged, never in traces.
+        No analytics. No server-side logic.
+      </div>
+      
+      <p>
+        Built for the <a href="https://cognizant-open-agentic-web.devpost.com/" target="_blank">Cognizant Open Agentic Web Challenge</a>.
+        Conformant with MVP Profile 0.3.
+      </p>
+      <p>
+        Specification &amp; Source (GitHub) •
+        Licensed under MIT
+      </p>
+    </footer>
+  </div>
+
+  <!-- Modals -->
+  <div id="order-modal" class="modal-overlay hidden">
+    <div class="modal">
+      <div id="order-modal-content"></div>
+    </div>
+  </div>
+
+  <div id="consent-modal" class="modal-overlay hidden">
+    <div class="modal">
+      <div id="consent-modal-content"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

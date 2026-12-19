@@ -1,0 +1,48 @@
+{
+  "brand": "TiffinSetu",
+  "networks": [
+    {
+      "name": "tiffinsetu",
+      "front_man": "tiffinsetu_desk",
+      "hocon": "./tiffinsetu.network.json",
+      "description": "A Mumbai tiffin and kirana cooperative — grounded answers about menu, prices, stock, delivery zones. Demo mode: rule-based grounding over published catalog. BYOK mode: visitor's own OpenAI-compatible router.",
+      "sample_queries": [
+        "What's on the menu today?",
+        "Aaj lunch me kya hai?",
+        "Do you have veg options?",
+        "Basmati rice ka price kitna hai?",
+        "Which zones do you deliver to?",
+        "Andheri me delivery hota hai?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.openai.com",
+    "byok_router": true
+  },
+  "peer_policy": {
+    "mode": "consent_required",
+    "note": "Peer network calls require visitor consent. Private context filtered to allowed_private_fields only."
+  },
+  "deployment": {
+    "mode": "static",
+    "cors_artifacts": [
+      "agent-manifest.json",
+      "tiffinsetu.network.json",
+      "actions.json",
+      "links.json"
+    ],
+    "runtime": "./runtime/agentic-runtime.js"
+  },
+  "actions": {
+    "version": 1,
+    "module": "./app.js",
+    "agentTools": [
+      "website_view_catalog",
+      "website_add_to_cart",
+      "website_view_cart",
+      "website_estimate_delivery",
+      "website_place_demo_order"
+    ]
+  }
+}

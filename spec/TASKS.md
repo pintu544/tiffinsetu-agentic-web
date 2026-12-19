@@ -1,0 +1,12 @@
+# TiffinSetu — TASKS
+- [ ] Static site: index.html, styles.css, app.js (catalog, cart, chat, trace, peer loader, BYOK panel, conformance runner)
+- [ ] runtime/agentic-runtime.js — original runtime: validateNetwork, runNetwork (demo router + BYOK fetch), consent gate, private-context filter, budgets, peer manifest resolution
+- [ ] agent-manifest.json, tiffinsetu.network.json, actions.json, links.json (spec-shaped, cross-consistent names)
+- [ ] vercel.json CORS for *.json artifacts; no-cache on manifest
+- [ ] tests/runtime.test.mjs (node --test, >=14 tests)
+- [ ] README.md honest scope + conformance map + run instructions; LICENSE (MIT)
+- [ ] PII check: no emails/phone/handles in tracked files
+- [ ] Deploy personal Vercel (owner check first), verify 200 + artifacts + honest wording
+- [ ] Public GitHub repo + description/homepage/topics, verify
+- [ ] Captioned silent demo (<2 min) + own-voice script (AI voice banned by rules)
+- [ ] Submission pack + scoring doc; registration route for parent (Devpost email rule)

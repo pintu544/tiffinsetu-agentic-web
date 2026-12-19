@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "actions": [
+    {
+      "name": "website_view_catalog",
+      "effect": "read",
+      "schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "website_add_to_cart",
+      "effect": "write",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "description": "Item identifier from catalog"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1
+          }
+        },
+        "required": ["item_id"]
+      }
+    },
+    {
+      "name": "website_view_cart",
+      "effect": "read",
+      "schema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "website_estimate_delivery",
+      "effect": "read",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "zone": {
+            "type": "string",
+            "description": "Delivery zone name"
+          },
+          "subtotal": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": ["zone", "subtotal"]
+      }
+    },
+    {
+      "name": "website_place_demo_order",
+      "effect": "write",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "zone": {
+            "type": "string",
+            "description": "Delivery zone"
+          }
+        },
+        "required": ["zone"]
+      }
+    }
+  ]
+}

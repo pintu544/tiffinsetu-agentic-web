@@ -1,5 +1,7 @@
 # TiffinSetu — Open Agentic Tiffin Shop
 
+**Live demo:** https://tiffinsetu-agentic-web.vercel.app · **Demo video:** https://youtu.be/cAE5dCbLChI
+
 A synthetic demo tiffin and kirana cooperative website that conforms to the **Open Agentic Web MVP Profile 0.3** specification. Built for the [Cognizant Open Agentic Web Challenge](https://cognizant-open-agentic-web.devpost.com/).
 
 ## What is this?

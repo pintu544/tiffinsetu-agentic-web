@@ -7,7 +7,7 @@ Cash prizes $5,000 / $3,000 / $2,000 + Mozilla Otari credits. Submission period
 11 Nov 2026 – 11 Jan 2027 08:00 PT = **11 Jan 2027 21:30 IST**. Built 20 Dec 2026,
 inside the window — no pre-built disclosure needed. Demo video <2 min, public
 YouTube, narrated by the entrant in person — **AI narration is banned**, so the
-pack ships a captioned silent cut + exact own-voice script for Pintu.
+pack ships a captioned silent cut + exact own-voice script for owner.
 
 ## Problem / audience
 Judges (Cognizant AI Lab, MIT NANDA, Mozilla) score spec conformance first
